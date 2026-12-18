@@ -1,21 +1,70 @@
-# Merge three sorted collections
+# TypeScript Merge with Unit Tests
 
-`merge(collection_1, collection_2, collection_3)` accepts three arrays of integers and returns a new ascending array with duplicates preserved. Collections 1 and 3 are already in ascending order. Collection 2 is in descending order.
+A TypeScript project that merges three sorted arrays into a single array in ascending order.
 
-## Setup and commands
+## 🚀 Features
 
-Install Node.js 24 or later with npm. The project uses Node's built-in TypeScript support and test runner, so there are no third-party dependencies.
+- Merges arrays in ascending and descending order
+- Merges without using a sort function
+- Handles duplicate values and empty arrays
+- Keeps the original arrays unchanged
+- Unit tests for different input cases
 
-```sh
-npm ci
-npm start
+## 🛠️ Built With
+
+- TypeScript
+- Node.js (24 or later)
+- Node.js Test Runner
+
+## 🏃‍♂️ Getting Started
+
+1. Clone the repository and open the project folder.
+   ```bash
+   git clone https://github.com/NaphatTor/typescript-with-unittest.git
+   cd typescript-with-unittest
+   ```
+
+2. Install dependencies.
+   ```bash
+   npm install
+   ```
+
+3. Run the example.
+   ```bash
+   npm start
+   ```
+
+## 📝 Example
+
+```typescript
+merge([0, 4, 8], [9, 5, 1], [2, 3, 6]);
+// [0, 1, 2, 3, 4, 5, 6, 8, 9]
+```
+
+## 🧪 Unit Tests
+
+```bash
 npm test
 ```
 
-`npm start` runs the example. `npm test` runs the unit tests.
+The tests cover duplicate values, empty arrays, different array lengths and check that the input arrays stay the same.
 
-## Algorithm
+## ⚙️ How It Works
 
-Start at the first element of collections 1 and 3 and the last element of collection 2. Compare the next available values, append the smallest, and move only that collection's index. The algorithm reads each input in ascending order without using a sort function or modifying the arrays.
+Collections 1 and 3 are sorted in ascending order, while collection 2 is sorted in descending order. The function reads collections 1 and 3 from the start and collection 2 from the end, always adding the smallest available value to the result.
 
-With N total input elements, the algorithm takes O(N) time and O(1) auxiliary space, excluding the O(N) output array.
+- Time complexity `O(n)` where `n` is the total number of elements
+- Extra space complexity `O(1)` (excluding the result array)
+
+## 📁 Project Structure
+
+```text
+typescript-with-unittest/
+├── src/
+│   ├── merge.ts        # Merge function
+│   └── example.ts      # Example usage
+├── test/
+│   └── merge.test.ts   # Unit tests
+├── package.json
+└── README.md
+```
